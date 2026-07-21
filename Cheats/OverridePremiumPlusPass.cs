@@ -15,7 +15,7 @@ namespace FSCheat.Cheats
         public override string Category => "Premium Pass";
         public override bool IsToggle => true;
         private static bool isOverriding = true;
-        private static List<BaseSeasonDataManager> seasonDataManagers = new List<BaseSeasonDataManager>();
+        private static List<SeasonDataSO> seasonDataManagers = new List<SeasonDataSO>();
         public override bool IsEnabled
         {
             get => isOverriding;
@@ -45,9 +45,9 @@ namespace FSCheat.Cheats
             Utils.DisplayMessage("Override Premium Plus Pass: " + (isOverriding ? "Enabled" : "Disabled"));
         }
 
-        [HarmonyPatch(typeof(BaseSeasonDataManager), "ImportSaveData")]
+        [HarmonyPatch(typeof(SeasonDataSO), "ImportSaveData")]
         [HarmonyPostfix]
-        private static void SeasonPassPremiumPlus(BaseSeasonDataManager __instance)
+        private static void SeasonPassPremiumPlus(SeasonDataSO __instance)
         {
             seasonDataManagers.Add(__instance);
             if (!isOverriding) return;
