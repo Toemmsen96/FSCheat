@@ -36,6 +36,7 @@ FSCheat is a BepInEx plugin for Fallout Shelter that gives you complete control 
 - **Overpowered Pets** - Make pets incredibly powerful
 - ~~**Override Item Rarity** - Change the rarity of items~~ (_TBD/Was Planned_)
 - **Override Weapon Damage** - Modify weapon damage values
+- **Full Scrap Return** _(toggle)_ - Get back the full crafting recipe (every junk component) when scrapping an item, instead of a random partial reward
 
 ### Crafting & Recipes
 - **Unlock All Recipes** - Instantly unlock every crafting recipe
@@ -46,6 +47,8 @@ FSCheat is a BepInEx plugin for Fallout Shelter that gives you complete control 
 ### Rooms
 - **Bypass Room Upgrade Requirement** _(toggle)_ - Remove the dweller count requirement to upgrade rooms (crafting rooms, Overseer, etc.)
 - **Bypass Room Build Requirement** _(toggle)_ - Bypass the dweller count requirement to unlock building a room
+- **No Rush Fail** _(toggle)_ - Rushing a room always succeeds, so it can never trigger an incident; the rush window's chance display is also updated to read "Impossible to fail"
+- **Override & Set Incident Chance** _(toggle)_ - Set the chance of a random incident (fire, infestation, raiders, etc.) occurring to any percentage; also updates the disaster chance shown on the Activate Rush window
 
 ### Utilities
 - **Decrypt Game Saves** - Decrypt your save files for backup/editing

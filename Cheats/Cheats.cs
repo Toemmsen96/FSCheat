@@ -28,6 +28,7 @@ namespace FSCheat.Cheats
             // Items
             new SetItemLimit(),
             new OverrideItemLimit(),
+            new FullScrapReturnCheat(),
 
             // Dwellers
             new CreateRandomDweller(),
@@ -56,6 +57,9 @@ namespace FSCheat.Cheats
             new BypassUpgradeDwellerRequirement(),
             new BypassCraftingLevelRequirement(),
             new BypassRoomBuildRequirement(),
+            new NoRushFailCheat(),
+            new OverrideIncidentChance(),
+            new SetIncidentChance(),
             //new OverridePetLimit(),
 
             // Decrypts and Encrypts
