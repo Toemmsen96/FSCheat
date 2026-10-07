@@ -10,6 +10,7 @@ This document lists all available features and patches in the FSCheat mod for Fa
   - [Weapon & Pet Cheats](#weapon--pet-cheats)
   - [Item Cheats](#item-cheats)
   - [Rooms](#rooms)
+  - [Events](#events)
   - [Storage & Limit Overrides](#storage--limit-overrides)
   - [Save File Management](#save-file-management)
 
@@ -173,11 +174,11 @@ These patches are automatically applied when the mod loads:
 ### Weapon & Pet Cheats
 
 #### `/overridedamage` - Override Weapon Damage (Toggle)
-- **Description**: Sets all weapon damage to 1000-1001
+- **Description**: Sets the base damage of all weapons to the value of the **Damage** slider (1-1000, default 1000)
 - **Category**: Weapons
-- **Type**: Toggle
-- **Effect**: Prefixes weapon names with "OP" and overrides damage values
-- **Patch**: `DwellerWeaponItem.GetName`
+- **Type**: Toggle + slider
+- **Effect**: Prefixes weapon names with "OP" and overrides the damage dwellers deal in rooms, quests and the wasteland (damage bonuses from pets etc. still apply on top). The weapon definitions themselves are left untouched, so crafting keeps working
+- **Patches**: `DwellerWeaponItem.get_RandomDamage`, `DwellerStats.get_DamageMin`/`get_DamageMax`, `DwellerWeaponItem.GetDamageAsString`, `DwellerWeaponItem.GetName`
 
 #### `/overpoweredpets` - Overpowered Pets (Toggle)
 - **Description**: Sets all pet bonus effects to 1000
@@ -211,15 +212,74 @@ These patches are automatically applied when the mod loads:
 #### `/overrideincidentchance` - Override Incident Chance (Toggle)
 - **Description**: Overrides the chance of a random incident (fire, infestation, raiders, etc.) occurring on its own, independent of rushing, *and* the disaster chance shown/used when rushing a room
 - **Category**: Rooms
-- **Type**: Toggle
-- **Usage**: Pair with `/setincidentchance <percent>`
+- **Type**: Toggle + slider
+- **Usage**: Set the percentage with the **Chance %** slider (0-100) or `/setincidentchance <percent>`
 - **Patches**: `VaultEmergencyState.GetEmergencyChance`, `ProductionRoom.GetRushData` (so the Activate Rush window reflects the same overridden percentage)
 
 #### `/setincidentchance <percent>` - Set Incident Chance
-- **Description**: Sets the random incident chance to a specific percentage (0-100), requires `/overrideincidentchance` active
+- **Description**: Sets the random incident chance to a specific percentage (0-100), same value as the Chance % slider; requires `/overrideincidentchance` active
 - **Category**: Rooms
 - **Usage**: `/setincidentchance 0` (never), `/setincidentchance 100` (always)
 - **Note**: Must be used with Override Incident Chance enabled
+
+---
+
+### Events
+
+Start vault incidents on demand. Every command queues the incident the same way the game queues a random one, so it starts as soon as the vault is idle (entrance door closed, no dialog open, not in build or assign mode). Nothing happens while another incident is running, a room is being rushed, or another incident is already queued; the commands tell you why. Requires a loaded vault with the tutorial finished.
+
+Invaders (raiders, deathclaws, feral ghouls, ...) arrive at the vault door and fight their way down. Room incidents (fire, radroaches, mole rats, radscorpions) start in the **selected room** (the room you are zoomed in on or have highlighted) and otherwise in a random room. Rooms being built, burned, recovering or already in an incident are skipped, as are elevators.
+
+#### `/raiders` - Raider Attack
+- **Description**: Sends a raider group to attack the vault door
+- **Category**: Events
+- **Slider**: **Raiders** (0-25, default 0 = game default, which grows with the vault level). Each raider keeps the game's per-raider health, so a bigger group is proportionally tougher
+- **Patch**: `RaidersMgr.PrepareBeginAttackInvaders` (prefix, only active while this command starts the attack and the slider is above 0)
+
+#### `/deathclaws` - Deathclaw Attack
+- **Description**: Sends deathclaws to break through the vault door
+- **Category**: Events
+- **Slider**: **Deathclaws** (1-15, default 3 = game default)
+- **Effect**: Temporarily sets `DeathclawMgr.m_deathclawInitialCount` for this attack only
+
+#### `/ghouls` - Feral Ghoul Attack
+- **Description**: Sends feral ghouls to attack the vault door (game-default group size)
+- **Category**: Events
+
+#### `/fire` - Start Fire
+- **Description**: Starts a fire in the selected room, otherwise in a random room
+- **Category**: Events
+- **Usage**: `/fire` or `/fire random` (always a random room)
+
+#### `/radroaches` - Radroach Infestation
+- **Description**: Starts a radroach infestation in the selected room, otherwise in a random room
+- **Category**: Events
+- **Usage**: `/radroaches` or `/radroaches random`
+
+#### `/molerats` - Mole Rat Infestation
+- **Description**: Starts a mole rat infestation in the selected room, otherwise in a random room at the edge of the vault (where the game lets mole rats dig in)
+- **Category**: Events
+- **Usage**: `/molerats` or `/molerats random`
+
+#### `/radscorpions` - Radscorpion Attack
+- **Description**: Starts a radscorpion attack in the selected room, otherwise in a random room
+- **Category**: Events
+- **Usage**: `/radscorpions` or `/radscorpions random`
+
+#### `/incident <type> [random]` - Trigger Incident
+- **Description**: Starts any incident type by name
+- **Category**: Events
+- **Types**: `raiders`, `deathclaws`, `ghouls`, `fire`, `radroaches`, `molerats`, `radscorpions`, `protectrons`, `aliens`, `securitrons`, `enclavesecurity`, `enclavepowerarmor`, `gen1synth`, `gen2synth`
+- **Usage**: `/incident fire`, `/incident molerats random`, `/incident aliens`
+- **Note**: Raider and deathclaw group sizes come from the sliders above. Securitrons, Enclave and synth incidents only work in season vaults (the game's own rule), and types blocked by the active season are refused
+
+#### `/blockincident <type|all|none|list>` - Block Incident Type
+- **Description**: Toggles whether an incident type can happen on its own (random incidents, and deathclaws drawn in by the radio or an open vault door). Blocked types are left out of the random pick, so the remaining types still happen at the normal rate
+- **Category**: Events
+- **Usage**: `/blockincident deathclaws` (toggle), `/blockincident all`, `/blockincident none`, `/blockincident list`
+- **Persistence**: The block list is saved in the CTDynamicModMenu config
+- **Note**: Incidents from failed rushes are not affected (use `/norushfail`), and the Events commands above still work for blocked types
+- **Patch**: `VaultEmergencyState.IsAllowed` (postfix)
 
 ---
 

@@ -62,6 +62,17 @@ namespace FSCheat.Cheats
             new SetIncidentChance(),
             //new OverridePetLimit(),
 
+            // Events
+            new TriggerRaiders(),
+            new TriggerDeathclaws(),
+            new TriggerFeralGhouls(),
+            new TriggerFire(),
+            new TriggerRadroaches(),
+            new TriggerMolerats(),
+            new TriggerRadscorpions(),
+            new TriggerIncident(),
+            new BlockIncidents(),
+
             // Decrypts and Encrypts
             new DecryptGameSaves(),
             new EncryptGameSaves(),

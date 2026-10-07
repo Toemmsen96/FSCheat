@@ -6,12 +6,10 @@ namespace FSCheat.Cheats
     {
         public override string Name => "Set Incident Chance";
 
-        public override string Description => "Set the random incident chance percentage (0-100), needs to be used with /overrideincidentchance";
+        public override string Description => "Set the random incident chance percentage (0-100), same as the Chance slider of /overrideincidentchance";
         public override string Format => "/setincidentchance <percent>";
         public override string Category => "Rooms";
         public override bool IsToggle => false;
-        public override bool HasConfig => true;
-        public override bool PersistConfig => true;
 
         public override void Execute(CommandInput message)
         {
@@ -27,29 +25,8 @@ namespace FSCheat.Cheats
                 return;
             }
 
-            percent = UnityEngine.Mathf.Clamp(percent, 0f, 100f);
-            OverrideIncidentChance.incidentChancePercent = percent;
-            SaveCustomConfig();
-            Utils.DisplayMessage($"Incident chance set to {percent}%");
-        }
-
-        public override void LoadCustomConfig()
-        {
-            OverrideIncidentChance.incidentChancePercent = CTDynamicModMenu.CTDynamicModMenu.Instance.Config.Bind<float>(
-                "Command Settings",
-                $"{Name}: IncidentChancePercent",
-                OverrideIncidentChance.incidentChancePercent,
-                "Random incident chance percentage"
-            ).Value;
-        }
-        public override void SaveCustomConfig()
-        {
-            CTDynamicModMenu.CTDynamicModMenu.Instance.Config.Bind<float>(
-                "Command Settings",
-                $"{Name}: IncidentChancePercent",
-                OverrideIncidentChance.incidentChancePercent,
-                "Random incident chance percentage"
-            ).Value = OverrideIncidentChance.incidentChancePercent;
+            OverrideIncidentChance.SetIncidentChancePercent(percent);
+            Utils.DisplayMessage($"Incident chance set to {OverrideIncidentChance.incidentChancePercent}%");
         }
     }
 }

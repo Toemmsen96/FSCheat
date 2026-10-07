@@ -7,7 +7,7 @@ namespace FSCheat.Cheats
     {
         public override string Name => "Override Incident Chance";
 
-        public override string Description => "Toggle to override the chance of a random incident (fire, infestation, raiders, etc.) occurring, use /setincidentchance to set the value";
+        public override string Description => "Toggle to override the chance of a random incident (fire, infestation, raiders, etc.) occurring, set the value with the Chance slider or /setincidentchance";
 
         public override string Format => "/overrideincidentchance";
         public override string Category => "Rooms";
@@ -18,9 +18,23 @@ namespace FSCheat.Cheats
             get => overrideOn;
             set => overrideOn = value;
         }
-        public static float incidentChancePercent = 0f;
         public override bool HasConfig { get; } = true;
         public override bool PersistConfig { get; } = true;
+        private static OverrideIncidentChance instance;
+        private static CommandSlider chanceSlider;
+        public static float incidentChancePercent => chanceSlider?.Value ?? 0f;
+
+        public OverrideIncidentChance()
+        {
+            instance = this;
+            chanceSlider = AddSlider("Chance %", 0f, 100f, 0f, 0.5f, "Random incident chance percentage (0 = never, 100 = always)");
+        }
+
+        internal static void SetIncidentChancePercent(float percent)
+        {
+            chanceSlider.Value = percent;
+            instance.SaveConfig();
+        }
 
         public override void Execute(CommandInput message)
         {

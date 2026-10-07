@@ -7,12 +7,12 @@ using CTDynamicModMenu.Commands;
 namespace FSCheat
 {
     [BepInPlugin(modGUID, modName, modVersion)]
-    [BepInDependency("Toemmsen96.CTDynamicModMenu")]
+    [BepInDependency("Toemmsen96.CTDynamicModMenu", "1.4.0")]
     public partial class Plugin : BaseUnityPlugin
     {
         private const string modGUID = "toemmsen.FSCheats";
         private const string modName = "FSCheats";
-        private const string modVersion = "1.5.5";
+        private const string modVersion = "1.5.6";
         private readonly Harmony harmony = new Harmony(modGUID);
         internal static ManualLogSource logger = BepInEx.Logging.Logger.CreateLogSource(modGUID);
         private static Plugin instance;
@@ -44,6 +44,8 @@ namespace FSCheat
             harmony.PatchAll(typeof(Cheats.FullScrapReturnCheat));
             harmony.PatchAll(typeof(Cheats.OverrideIncidentChance));
             harmony.PatchAll(typeof(Cheats.NoRushFailCheat));
+            harmony.PatchAll(typeof(Cheats.EventManager));
+            harmony.PatchAll(typeof(Cheats.BlockIncidents));
 
             logger.LogWarning((object)"\r\n" +
                 "  ______                                                                         \r\n" +
