@@ -130,7 +130,7 @@ namespace FSCheat.Cheats
         /// </summary>
         /// <param name="mode">Incident type.</param>
         /// <param name="forceRandomRoom">Room incidents only: ignore the selected room and pick a random one.</param>
-        /// <param name="invaderCount">Raiders / deathclaws only: group size, 0 = game default.</param>
+        /// <param name="invaderCount">Raiders / deathclaws / aliens only: group size, 0 = game default.</param>
         internal static void Trigger(ERoomEmergencyMode mode, bool forceRandomRoom = false, int invaderCount = 0)
         {
             try
@@ -276,7 +276,9 @@ namespace FSCheat.Cheats
                 finally { deathclawCountField.SetValue(deathclawMgr, previous); }
                 return;
             }
-            if (invaderCount > 0 && mgr is RaidersMgr raidersMgr && mode == ERoomEmergencyMode.Raiders)
+            // AlienMgr derives from RaidersMgr and only swaps the health values and the spawned dweller type,
+            // so the raider group size override works for aliens too.
+            if (invaderCount > 0 && mgr is RaidersMgr raidersMgr && (mode == ERoomEmergencyMode.Raiders || mode == ERoomEmergencyMode.Alien))
             {
                 raiderCountOverride = invaderCount;
                 raiderOverrideTarget = raidersMgr;

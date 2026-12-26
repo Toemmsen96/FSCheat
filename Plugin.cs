@@ -7,12 +7,12 @@ using CTDynamicModMenu.Commands;
 namespace FSCheat
 {
     [BepInPlugin(modGUID, modName, modVersion)]
-    [BepInDependency("Toemmsen96.CTDynamicModMenu", "1.4.0")]
+    [BepInDependency("Toemmsen96.CTDynamicModMenu", "1.5.0")]
     public partial class Plugin : BaseUnityPlugin
     {
         private const string modGUID = "toemmsen.FSCheats";
         private const string modName = "FSCheats";
-        private const string modVersion = "1.5.6";
+        private const string modVersion = "1.5.7";
         private readonly Harmony harmony = new Harmony(modGUID);
         internal static ManualLogSource logger = BepInEx.Logging.Logger.CreateLogSource(modGUID);
         private static Plugin instance;
@@ -53,6 +53,7 @@ namespace FSCheat
                 "  / /    / __ \\ / _ \\  / __ `__ \\  / __ `__ \\  / ___/ / _ \\  / __ \\  / ___/\r\n" +
                 " / /    / /_/ //  __/ / / / / / / / / / / / / (__  ) /  __/ / / / / (__  )  \r\n" +
                 "/_/     \\____/ \\___/ /_/ /_/_/_/ /_/ /_/ /_/_/____/  \\___/ /_/ /_/ /____/\r\n");
+            CTDynamicModMenu.CTDynamicModMenu.Instance.RegisterTheme(FalloutShelterTheme.Create(), useAutomatically: true);
             foreach (CustomCommand command in Cheats.Cheats.AllCheats)
             {
                 CTDynamicModMenu.CTDynamicModMenu.Instance.RegisterCommand(command);

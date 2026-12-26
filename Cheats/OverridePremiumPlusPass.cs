@@ -51,11 +51,14 @@ namespace FSCheat.Cheats
         {
             seasonDataManagers.Add(__instance);
             if (!isOverriding) return;
-            if (SeasonPassDataManager.Instance == null)
+            // Don't use SeasonPassDataManager.Instance here: game updates have moved it (2.8.0 turned the class into a
+            // MonoSingleton), which makes this patch throw inside the game's season load. ActiveSeason is null-safe and
+            // is what EnablePremiumPlusPass needs to record the purchase.
+            if (SeasonPassDataManager.ActiveSeason == null)
             {
-                Plugin.logger.LogError("SeasonPassDataManager instance is null. Cannot grant Premium Plus Pass.");
+                Plugin.logger.LogWarning("No active season. Cannot grant Premium Plus Pass.");
                 return;
-            };
+            }
             try
             {
                 __instance.EnablePremiumPlusPass(saveNonVaultFlags: false);

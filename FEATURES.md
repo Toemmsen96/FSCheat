@@ -228,7 +228,7 @@ These patches are automatically applied when the mod loads:
 
 Start vault incidents on demand. Every command queues the incident the same way the game queues a random one, so it starts as soon as the vault is idle (entrance door closed, no dialog open, not in build or assign mode). Nothing happens while another incident is running, a room is being rushed, or another incident is already queued; the commands tell you why. Requires a loaded vault with the tutorial finished.
 
-Invaders (raiders, deathclaws, feral ghouls, ...) arrive at the vault door and fight their way down. Room incidents (fire, radroaches, mole rats, radscorpions) start in the **selected room** (the room you are zoomed in on or have highlighted) and otherwise in a random room. Rooms being built, burned, recovering or already in an incident are skipped, as are elevators.
+Invaders (raiders, deathclaws, feral ghouls, aliens, ...) arrive at the vault door and fight their way down. Room incidents (fire, radroaches, mole rats, radscorpions) start in the **selected room** (the room you are zoomed in on or have highlighted) and otherwise in a random room. Rooms being built, burned, recovering or already in an incident are skipped, as are elevators.
 
 #### `/raiders` - Raider Attack
 - **Description**: Sends a raider group to attack the vault door
@@ -245,6 +245,12 @@ Invaders (raiders, deathclaws, feral ghouls, ...) arrive at the vault door and f
 #### `/ghouls` - Feral Ghoul Attack
 - **Description**: Sends feral ghouls to attack the vault door (game-default group size)
 - **Category**: Events
+
+#### `/aliens` - Alien Attack
+- **Description**: Sends aliens to attack the vault door
+- **Category**: Events
+- **Slider**: **Aliens** (0-25, default 0 = game default, which grows with the vault level). Works like the Raiders slider
+- **Patch**: `RaidersMgr.PrepareBeginAttackInvaders` (same prefix as `/raiders`)
 
 #### `/fire` - Start Fire
 - **Description**: Starts a fire in the selected room, otherwise in a random room
@@ -271,13 +277,13 @@ Invaders (raiders, deathclaws, feral ghouls, ...) arrive at the vault door and f
 - **Category**: Events
 - **Types**: `raiders`, `deathclaws`, `ghouls`, `fire`, `radroaches`, `molerats`, `radscorpions`, `protectrons`, `aliens`, `securitrons`, `enclavesecurity`, `enclavepowerarmor`, `gen1synth`, `gen2synth`
 - **Usage**: `/incident fire`, `/incident molerats random`, `/incident aliens`
-- **Note**: Raider and deathclaw group sizes come from the sliders above. Securitrons, Enclave and synth incidents only work in season vaults (the game's own rule), and types blocked by the active season are refused
+- **Note**: Raider, deathclaw and alien group sizes come from the sliders above. Securitrons, Enclave and synth incidents only work in season vaults (the game's own rule), and types blocked by the active season are refused
 
-#### `/blockincident <type|all|none|list>` - Block Incident Type
-- **Description**: Toggles whether an incident type can happen on its own (random incidents, and deathclaws drawn in by the radio or an open vault door). Blocked types are left out of the random pick, so the remaining types still happen at the normal rate
+#### `/blockincident` - Block Incident Type (Checkboxes)
+- **Description**: Click it in the menu to open a list of all incident types and check the ones that should never happen on their own (random incidents, and deathclaws drawn in by the radio or an open vault door). **All** / **None** check or clear everything. Blocked types are left out of the random pick, so the remaining types still happen at the normal rate
 - **Category**: Events
-- **Usage**: `/blockincident deathclaws` (toggle), `/blockincident all`, `/blockincident none`, `/blockincident list`
-- **Persistence**: The block list is saved in the CTDynamicModMenu config
+- **Usage**: Checkboxes in the menu, or typed: `/blockincident deathclaws` (toggle), `/blockincident all`, `/blockincident none`, `/blockincident list`
+- **Persistence**: Every checkbox is saved in the CTDynamicModMenu config; a block list from an older version is taken over
 - **Note**: Incidents from failed rushes are not affected (use `/norushfail`), and the Events commands above still work for blocked types
 - **Patch**: `VaultEmergencyState.IsAllowed` (postfix)
 

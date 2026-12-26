@@ -51,7 +51,7 @@ FSCheat is a BepInEx plugin for Fallout Shelter that gives you complete control 
 - **Override & Set Incident Chance** _(toggle)_ - Set the chance of a random incident (fire, infestation, raiders, etc.) occurring to any percentage (slider in the menu or `/setincidentchance`); also updates the disaster chance shown on the Activate Rush window
 
 ### Events
-- **Event Manager** - Trigger vault incidents on demand: raider and deathclaw attacks (group size sliders), feral ghouls, fires, radroaches, mole rats, radscorpions and more (`/incident <type>`); room incidents hit the selected room or a random one. `/blockincident` stops chosen incident types from happening on their own
+- **Event Manager** - Trigger vault incidents on demand: raider, deathclaw and alien attacks (group size sliders), feral ghouls, fires, radroaches, mole rats, radscorpions and more (`/incident <type>`); room incidents hit the selected room or a random one. **Block Incident Type** opens a checkbox list to stop chosen incident types from happening on their own
 
 ### Utilities
 - **Decrypt Game Saves** - Decrypt your save files for backup/editing
@@ -85,6 +85,7 @@ FSCheat is a BepInEx plugin for Fallout Shelter that gives you complete control 
 2. **Open the cheat menu** - Press the configured hotkey (default can be found/changed in BepInEx config files)
 3. **Select cheats** - Use the GUI menu to activate the cheats you want
 4. **Customize hotkey** - Go to `BepInEx/config/` and edit the configuration file to change the menu hotkey
+5. **Pick a theme** - The menu matches the game's own look; click Settings at the bottom of the menu to choose another theme
 
 ## 🛠️ Building from Source
 
