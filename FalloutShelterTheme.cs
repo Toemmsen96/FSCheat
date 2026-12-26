@@ -22,6 +22,7 @@ namespace FSCheat
                 SurfaceActive = MenuTheme.Rgb(0x065A07),
                 SurfaceBorder = MenuTheme.Rgb(0x0D780F),
                 Field = MenuTheme.Rgb(0x000A00),
+                FieldBorder = MenuTheme.Rgb(0x0D780F),
 
                 Accent = MenuTheme.Rgb(0x12FF15),
                 AccentHover = MenuTheme.Rgb(0x7DFF7F),
