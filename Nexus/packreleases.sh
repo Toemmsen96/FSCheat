@@ -24,7 +24,8 @@ print_separator() {
     echo -e "${CYAN}================================================${NC}"
 }
 
-SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# The script is in Nexus/, the project one folder above
+SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$SRC_DIR"
 
 # Auto-detect project name from .csproj file

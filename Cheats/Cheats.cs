@@ -66,6 +66,7 @@ namespace FSCheat.Cheats
             new TriggerRaiders(),
             new TriggerDeathclaws(),
             new TriggerFeralGhouls(),
+            new TriggerAliens(),
             new TriggerFire(),
             new TriggerRadroaches(),
             new TriggerMolerats(),

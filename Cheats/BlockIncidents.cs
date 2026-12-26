@@ -10,15 +10,38 @@ namespace FSCheat.Cheats
     {
         public override string Name => "Block Incident Type";
 
-        public override string Description => "Toggle whether an incident type can happen on its own (random incidents, deathclaws drawn by the radio or an open door). Blocked types are left out of the random pick, so the other types still happen. Use 'list' to show, 'all' / 'none' to block or allow everything. Failed rushes are not affected (see /norushfail), and the Events commands still work";
+        public override string Description => "Check the incident types that should never happen on their own (random incidents, deathclaws drawn by the radio or an open door). The other types still happen. Failed rushes are not affected (see No Rush Fail), and the Events commands still work";
 
-        public override string Format => "/blockincident <type|all|none|list>";
+        // No arguments in the format, so the menu shows the checkboxes instead of asking for text.
+        // Typed arguments still work: /blockincident <type|all|none|list>
+        public override string Format => "/blockincident";
+        public override bool ExpandOnClick => true;
         public override string Category => EventManager.Category;
         public override bool IsToggle => false;
         public override bool HasConfig { get; } = true;
         public override bool PersistConfig { get; } = true;
 
-        private static readonly HashSet<ERoomEmergencyMode> blocked = new HashSet<ERoomEmergencyMode>();
+        // One checkbox per incident type, checked = blocked. The menu library saves and loads them.
+        private static readonly Dictionary<ERoomEmergencyMode, CommandCheckbox> checkboxes = new Dictionary<ERoomEmergencyMode, CommandCheckbox>();
+
+        public BlockIncidents()
+        {
+            foreach (ERoomEmergencyMode mode in EventManager.TriggerableTypes)
+            {
+                string name = EventManager.DisplayName(mode);
+                checkboxes[mode] = AddCheckbox(name, false, $"Block {name.ToLowerInvariant()} from happening on their own");
+            }
+        }
+
+        private static bool IsBlocked(ERoomEmergencyMode mode)
+        {
+            return checkboxes.TryGetValue(mode, out CommandCheckbox checkbox) && checkbox.Value;
+        }
+
+        private static void SetAll(bool blocked)
+        {
+            foreach (CommandCheckbox checkbox in checkboxes.Values) checkbox.Value = blocked;
+        }
 
         // Set while we ask the game whether a type is allowed for our own trigger, so the user's
         // block list does not stop an explicit /incident, /raiders, ... command.
@@ -42,23 +65,17 @@ namespace FSCheat.Cheats
             }
             else if (key == "all")
             {
-                foreach (ERoomEmergencyMode mode in EventManager.TriggerableTypes) blocked.Add(mode);
+                SetAll(true);
             }
             else if (key == "none" || key == "clear")
             {
-                blocked.Clear();
+                SetAll(false);
             }
             else if (EventManager.TryParseType(arg, out ERoomEmergencyMode mode))
             {
-                if (blocked.Remove(mode))
-                {
-                    Utils.DisplayMessage($"{EventManager.DisplayName(mode)} can happen again.");
-                }
-                else
-                {
-                    blocked.Add(mode);
-                    Utils.DisplayMessage($"{EventManager.DisplayName(mode)} blocked.");
-                }
+                CommandCheckbox checkbox = checkboxes[mode];
+                checkbox.Value = !checkbox.Value;
+                Utils.DisplayMessage(EventManager.DisplayName(mode) + (checkbox.Value ? " blocked." : " can happen again."));
             }
             else
             {
@@ -67,30 +84,25 @@ namespace FSCheat.Cheats
             }
 
             SaveConfig();
-            Utils.DisplayMessage("Blocked incidents: " + (blocked.Count == 0 ? "none" : string.Join(", ", blocked.Select(EventManager.DisplayName).ToArray())));
+            string[] blocked = checkboxes.Values.Where(c => c.Value).Select(c => c.Name).ToArray();
+            Utils.DisplayMessage("Blocked incidents: " + (blocked.Length == 0 ? "none" : string.Join(", ", blocked)));
         }
 
-        private const string ConfigKey = "Block Incident Type: Blocked";
+        // Up to 1.5.6 the blocked types were saved as one comma separated list. Move it to the checkboxes once.
+        private const string LegacyConfigKey = "Block Incident Type: Blocked";
 
         public override void LoadCustomConfig()
         {
-            string saved = CTDynamicModMenu.CTDynamicModMenu.Instance.Config.Bind<string>("Command Settings", ConfigKey, "", "Comma separated incident types that can't happen on their own").Value;
-            blocked.Clear();
-            if (string.IsNullOrEmpty(saved)) return;
-            foreach (string part in saved.Split(','))
-            {
-                if (Enum.IsDefined(typeof(ERoomEmergencyMode), part.Trim())
-                    && Array.IndexOf(EventManager.TriggerableTypes, (ERoomEmergencyMode)Enum.Parse(typeof(ERoomEmergencyMode), part.Trim())) >= 0)
-                {
-                    blocked.Add((ERoomEmergencyMode)Enum.Parse(typeof(ERoomEmergencyMode), part.Trim()));
-                }
-            }
-        }
+            var legacy = CTDynamicModMenu.CTDynamicModMenu.Instance.Config.Bind<string>("Command Settings", LegacyConfigKey, "", "No longer used, replaced by one setting per incident type");
+            if (string.IsNullOrEmpty(legacy.Value)) return;
 
-        public override void SaveCustomConfig()
-        {
-            CTDynamicModMenu.CTDynamicModMenu.Instance.Config.Bind<string>("Command Settings", ConfigKey, "", "Comma separated incident types that can't happen on their own").Value
-                = string.Join(",", blocked.Select(m => m.ToString()).ToArray());
+            string[] saved = legacy.Value.Split(',').Select(part => part.Trim()).ToArray();
+            foreach (KeyValuePair<ERoomEmergencyMode, CommandCheckbox> entry in checkboxes)
+            {
+                if (saved.Contains(entry.Key.ToString())) entry.Value.Value = true;
+            }
+            legacy.Value = "";
+            SaveConfig();
         }
 
         // VaultEmergencyState.IsAllowed is the game's own gate for incident types (used for season
@@ -102,7 +114,7 @@ namespace FSCheat.Cheats
         private static void IsAllowedPostfix(ERoomEmergencyMode emergency, ref bool __result)
         {
             if (bypass || !__result) return;
-            if (blocked.Contains(emergency)) __result = false;
+            if (IsBlocked(emergency)) __result = false;
         }
     }
 }

@@ -7,7 +7,7 @@ namespace FSCheat.Cheats
     {
         public override string Name => "Trigger Incident";
 
-        public override string Description => "Start any incident by name: " + EventManager.TypeList + ". Add 'random' to ignore the selected room. Raider/deathclaw group sizes come from their sliders. Season-only enemies (securitrons, enclave, synths) only work in season vaults";
+        public override string Description => "Start any incident by name: " + EventManager.TypeList + ". Add 'random' to ignore the selected room. Raider/deathclaw/alien group sizes come from their sliders. Season-only enemies (securitrons, enclave, synths) only work in season vaults";
 
         public override string Format => "/incident <type> [random]";
         public override string Category => EventManager.Category;
@@ -31,6 +31,7 @@ namespace FSCheat.Cheats
             int count = 0;
             if (mode == ERoomEmergencyMode.Raiders) count = TriggerRaiders.RaiderCount;
             else if (mode == ERoomEmergencyMode.Deathclaw) count = TriggerDeathclaws.DeathclawCount;
+            else if (mode == ERoomEmergencyMode.Alien) count = TriggerAliens.AlienCount;
 
             EventManager.Trigger(mode, forceRandom, count);
         }

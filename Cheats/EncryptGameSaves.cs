@@ -163,14 +163,14 @@ namespace FSCheat.Cheats
                     {
                         if (string.IsNullOrEmpty(Patches.decryptPassphrase))
                         {
-                            Utils.DisplayError("✗ Passphrase not captured yet. Load a save in-game first before encrypting.");
+                            Utils.DisplayError("Passphrase not captured yet. Load a save in-game first before encrypting.");
                             continue;
                         }
                         encryptedData = StringCipher.Encrypt(compact, Patches.decryptPassphrase);
                     }
                     catch (Exception exEncrypt)
                     {
-                        Utils.DisplayError($"✗ Failed to encrypt {inputForThis}: {exEncrypt.Message}");
+                        Utils.DisplayError($"Failed to encrypt {inputForThis}: {exEncrypt.Message}");
                         continue;
                     }
                     
@@ -180,12 +180,12 @@ namespace FSCheat.Cheats
                     try
                     {
                         File.WriteAllText(outPath, encryptedData);
-                        Utils.DisplayMessage($"✓ Written encrypted save to: {outPath}");
+                        Utils.DisplayMessage($"Written encrypted save to: {outPath}");
                         successCount++;
                     }
                     catch (Exception exWrite)
                     {
-                        Utils.DisplayError($"✗ Failed to write {outPath}: {exWrite.Message}");
+                        Utils.DisplayError($"Failed to write {outPath}: {exWrite.Message}");
                     }
                 }
 
